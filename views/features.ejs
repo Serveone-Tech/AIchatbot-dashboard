@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features & Comparison - Zalgo AI</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delays */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+    </style>
+</head>
+<body class="font-sans text-slate-800 antialiased bg-slate-50 overflow-x-hidden">
+
+    <!-- Background Blobs -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="/#" class="flex-shrink-0 flex items-center group">
+                    <div class="relative w-10 h-10 mr-3 rounded-full overflow-hidden border-2 border-brand-600 shadow-md group-hover:scale-105 transition-transform">
+                        <img src="https://i.supaimg.com/f0136aed-e4e5-4abc-8b07-0b5c5aedaab6.jpg" alt="Zalgo Logo" class="w-full h-full object-cover">
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-slate-900">Zalgo<span class="text-brand-600">AI</span></span>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/#" class="text-slate-600 hover:text-brand-600 font-medium transition duration-200">Home</a>
+                    <a href="/features" class="text-brand-600 font-bold transition duration-200">Features</a>
+                    <a href="/pricing" class="text-slate-600 hover:text-brand-600 font-medium transition duration-200">Pricing</a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="/login" class="text-slate-700 hover:text-brand-600 font-semibold transition duration-200">Sign In</a>
+                    <a href="/signup" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-full shadow-lg shadow-brand-500/30 transition-all duration-300 hover:scale-105 transform">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="pt-32 pb-16 text-center px-4">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 animate-fade-in-up">
+            Why Choose Zalgo AI?
+        </h1>
+        <p class="text-xl text-slate-600 max-w-2xl mx-auto animate-fade-in-up delay-100">
+            See exactly how we stack up against standard chatbot solutions and why 5,000+ businesses switched to us.
+        </p>
+    </section>
+
+    <!-- Comparison Table Section -->
+    <section class="pb-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto reveal">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead>
+                            <tr>
+                                <th class="p-6 bg-white w-1/3"></th>
+                                <th class="p-6 bg-brand-600 text-white text-lg font-bold text-center w-1/3 rounded-t-lg">
+                                    Zalgo AI <span class="ml-2">🚀</span>
+                                </th>
+                                <th class="p-6 bg-slate-100 text-slate-500 text-lg font-bold text-center w-1/3">
+                                    Others
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <!-- Row 1 -->
+                            <tr class="group hover:bg-slate-50 transition-colors">
+                                <td class="p-6 font-semibold text-slate-700">Training Data Source</td>
+                                <td class="p-6 text-center bg-brand-50/50 text-brand-700 font-bold border-x border-brand-100 group-hover:bg-brand-50">
+                                    Live Google Sheet
+                                </td>
+                                <td class="p-6 text-center text-slate-500">
+                                    Manual Uploads
+                                </td>
+                            </tr>
+                            <!-- Row 2 -->
+                            <tr class="group hover:bg-slate-50 transition-colors">
+                                <td class="p-6 font-semibold text-slate-700">Setup Time</td>
+                                <td class="p-6 text-center bg-brand-50/50 text-brand-700 font-bold border-x border-brand-100 group-hover:bg-brand-50">
+                                    2 Minutes
+                                </td>
+                                <td class="p-6 text-center text-slate-500">
+                                    Hours / Days
+                                </td>
+                            </tr>
+                            <!-- Row 3 -->
+                            <tr class="group hover:bg-slate-50 transition-colors">
+                                <td class="p-6 font-semibold text-slate-700">Update Speed</td>
+                                <td class="p-6 text-center bg-brand-50/50 text-brand-700 font-bold border-x border-brand-100 group-hover:bg-brand-50">
+                                    Instant (Real-time)
+                                </td>
+                                <td class="p-6 text-center text-slate-500">
+                                    Requires Re-training
+                                </td>
+                            </tr>
+                            <!-- Row 4 -->
+                            <tr class="group hover:bg-slate-50 transition-colors">
+                                <td class="p-6 font-semibold text-slate-700">Monthly Cost</td>
+                                <td class="p-6 text-center bg-brand-50/50 text-brand-700 font-bold border-x border-brand-100 group-hover:bg-brand-50">
+                                    $29 / mo
+                                </td>
+                                <td class="p-6 text-center text-red-400 font-medium">
+                                    $99 - $500 / mo
+                                </td>
+                            </tr>
+                            <!-- Row 5 -->
+                            <tr class="group hover:bg-slate-50 transition-colors">
+                                <td class="p-6 font-semibold text-slate-700">No-Code Required</td>
+                                <td class="p-6 text-center bg-brand-50/50 text-green-600 font-bold border-x border-brand-100 group-hover:bg-brand-50 text-xl">
+                                    <i class="fas fa-check-circle"></i>
+                                </td>
+                                <td class="p-6 text-center text-red-400 text-xl">
+                                    <i class="fas fa-times-circle"></i>
+                                </td>
+                            </tr>
+                            <!-- Row 6 -->
+                            <tr class="group hover:bg-slate-50 transition-colors">
+                                <td class="p-6 font-semibold text-slate-700">Context Aware AI</td>
+                                <td class="p-6 text-center bg-brand-50/50 text-green-600 font-bold border-x border-brand-100 group-hover:bg-brand-50 text-xl">
+                                    <i class="fas fa-check-circle"></i>
+                                </td>
+                                <td class="p-6 text-center text-slate-400 text-sm">
+                                    Basic Keywords Only
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deep Dive Features -->
+    <section class="py-16 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-brand-600 font-semibold tracking-wide uppercase text-sm mb-2">Capabilities</h2>
+                <h3 class="text-3xl font-bold text-slate-900">Deeper Feature Dive</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-xl hover:bg-white hover:-translate-y-2 transition-all duration-300 group reveal delay-100">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-brand-600 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Zero-Effort Training</h3>
+                    <p class="text-slate-600 leading-relaxed">Most bots require you to learn a complex dashboard. We use Google Sheets. If you know how to type in a cell, you know how to train Zalgo AI.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-xl hover:bg-white hover:-translate-y-2 transition-all duration-300 group reveal delay-200">
+                    <div class="w-14 h-14 bg-pink-100 rounded-xl flex items-center justify-center text-pink-600 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Brand Customization</h3>
+                    <p class="text-slate-600 leading-relaxed">Upload your own logo, choose your brand colors, and name your bot. It looks like it was custom-coded specifically for your website.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-xl hover:bg-white hover:-translate-y-2 transition-all duration-300 group reveal delay-300">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Universal Integration</h3>
+                    <p class="text-slate-600 leading-relaxed">Works on WordPress, Shopify, Wix, or custom HTML. Just copy-paste one line of Javascript code and you're live.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-slate-900 -z-10"></div>
+        <!-- Decorative elements -->
+        <div class="absolute top-0 right-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-600 rounded-full blur-3xl opacity-20"></div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center text-white reveal">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">Ready to upgrade your website?</h2>
+            <p class="text-xl text-slate-400 mb-10 max-w-2xl mx-auto">Join the future of customer support today.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="/signup" class="px-8 py-4 bg-white text-slate-900 font-bold text-lg rounded-full shadow-lg hover:bg-gray-100 hover:scale-105 transition-all duration-300">
+                    Start Free Trial
+                </a>
+                <a href="/pricing" class="px-8 py-4 border border-slate-600 text-white font-bold text-lg rounded-full hover:bg-slate-800 transition-all duration-300">
+                    See Pricing
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-sm">&copy; 2025 Zalgo Infotech AI. All rights reserved.</p>
+                </div>
+                <div class="space-x-6 text-sm">
+                    <a href="/login" class="text-brand-400 hover:text-white transition">Admin Login</a>
+                    <a href="/signup" class="text-brand-400 hover:text-white transition">Create Account</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-sm');
+            }
+        });
+
+        // Scroll Reveal
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+    </script>
+</body>
+</html>

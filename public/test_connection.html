@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zalgo System Diagnostic</title>
+    <style>
+        body { font-family: monospace; background: #0f172a; color: #fff; padding: 20px; max-width: 800px; margin: 0 auto; }
+        .card { background: #1e293b; padding: 20px; border-radius: 8px; border: 1px solid #334155; margin-bottom: 20px; }
+        h2 { color: #64ffda; margin-top: 0; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+        label { display: block; margin-bottom: 5px; color: #94a3b8; }
+        input, textarea { width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff; padding: 10px; border-radius: 4px; box-sizing: border-box; font-family: monospace; margin-bottom: 10px; }
+        button { background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #1d4ed8; }
+        button.secondary { background: #475569; }
+        
+        .status { margin-top: 10px; padding: 10px; border-radius: 4px; font-size: 14px; white-space: pre-wrap; display: none; }
+        .success { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; display: block; }
+        .error { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; display: block; }
+        
+        .step-badge { display: inline-block; background: #64ffda; color: #000; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align:center;">Zalgo System Diagnostic</h1>
+
+    <div class="card">
+        <h2>0. Configuration</h2>
+        <label>User Key (Simulated):</label>
+        <input type="text" id="userKey" value="TEST-USER-KEY-001">
+        <p style="font-size: 12px; color: #64748b;">We will use this key to isolate test data.</p>
+    </div>
+
+    <div class="card">
+        <span class="step-badge">Step 1</span>
+        <h2>Test Python Training (Port 5000)</h2>
+        <p style="font-size:14px; color:#cbd5e1;">This sends data directly to Python (skipping Node) to ensure the AI brain is working.</p>
+        
+        <label>Training Data:</label>
+        <textarea id="trainData" rows="3">Zalgo AI is a powerful assistant created by Anurag. It runs on Node.js and Python. The current version is RAG Edition.</textarea>
+        
+        <button onclick="testTraining()">1. Train AI Brain</button>
+        <div id="trainStatus" class="status"></div>
+    </div>
+
+    <div class="card">
+        <span class="step-badge">Step 2</span>
+        <h2>Test Node.js Proxy (Port 3000)</h2>
+        <p style="font-size:14px; color:#cbd5e1;">This sends a question to Node.js, which forwards it to Python. If this works, your "Failed to Fetch" error is fixed.</p>
+        
+        <label>Question:</label>
+        <input type="text" id="question" value="Who created Zalgo AI?">
+        
+        <button onclick="testChat()" style="background-color: #10b981;">2. Ask Question</button>
+        <div id="chatStatus" class="status"></div>
+    </div>
+
+    <script>
+        // --- STEP 1: HIT PYTHON DIRECTLY ---
+        async function testTraining() {
+            const statusEl = document.getElementById('trainStatus');
+            const data = document.getElementById('trainData').value;
+            const key = document.getElementById('userKey').value;
+
+            statusEl.className = 'status';
+            statusEl.innerText = 'Sending to http://localhost:5000/api/train...';
+            statusEl.style.display = 'block';
+
+            try {
+                // Hitting Python directly to avoid Node Auth for this simple test
+                const res = await fetch('http://localhost:5000/api/train', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userKey: key, scrapedData: data })
+                });
+
+                const result = await res.json();
+                
+                if (res.ok) {
+                    statusEl.className = 'status success';
+                    statusEl.innerText = `SUCCESS! \nPython Response: ${JSON.stringify(result, null, 2)}`;
+                } else {
+                    throw new Error(result.message || "Unknown Error");
+                }
+            } catch (err) {
+                statusEl.className = 'status error';
+                statusEl.innerText = `FAILED: ${err.message}\n\nCheck:\n1. Is app.py running?\n2. Is Port 5000 open?`;
+            }
+        }
+
+        // --- STEP 2: HIT NODE PROXY ---
+        async function testChat() {
+            const statusEl = document.getElementById('chatStatus');
+            const q = document.getElementById('question').value;
+            const key = document.getElementById('userKey').value;
+
+            statusEl.className = 'status';
+            statusEl.innerText = 'Sending to /api/generate (Node.js)...';
+            statusEl.style.display = 'block';
+
+            try {
+                // Using relative path to hit the server serving this file (Node:3000)
+                const res = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        contents: q, 
+                        userKey: key,
+                        userName: "Tester",
+                        userEmail: "test@example.com",
+                        history: [] 
+                    })
+                });
+
+                const result = await res.json();
+
+                if (res.ok) {
+                    statusEl.className = 'status success';
+                    statusEl.innerText = `SUCCESS! \nAnswer: "${result.text}"`;
+                } else {
+                    throw new Error(result.error || result.text || "Server Error");
+                }
+            } catch (err) {
+                statusEl.className = 'status error';
+                statusEl.innerText = `FAILED: ${err.message}\n\nCheck:\n1. Is server.js running?\n2. Did Step 1 pass?`;
+            }
+        }
+    </script>
+</body>
+</html>

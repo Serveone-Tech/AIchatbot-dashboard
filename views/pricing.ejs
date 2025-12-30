@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Zalgo AI</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delays */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+    </style>
+</head>
+<body class="font-sans text-slate-800 antialiased bg-slate-50 overflow-x-hidden">
+
+    <!-- Background Blobs -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="/#" class="flex-shrink-0 flex items-center group">
+                    <div class="relative w-10 h-10 mr-3 rounded-full overflow-hidden border-2 border-brand-600 shadow-md group-hover:scale-105 transition-transform">
+                        <img src="https://i.supaimg.com/f0136aed-e4e5-4abc-8b07-0b5c5aedaab6.jpg" alt="Zalgo Logo" class="w-full h-full object-cover">
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-slate-900">Zalgo<span class="text-brand-600">AI</span></span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+    <a href="/#" class="text-slate-600 hover:text-brand-600 font-medium transition duration-200">Home</a>
+    
+    <a href="/features" class="text-slate-600 hover:text-brand-600 font-medium transition duration-200">Features</a>
+    
+    <a href="/pricing" class="text-brand-600 font-bold transition duration-200">Pricing</a>
+              </div>
+
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="/login" class="text-slate-700 hover:text-brand-600 font-semibold transition duration-200">Sign In</a>
+                    <a href="/signup" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-full shadow-lg shadow-brand-500/30 transition-all duration-300 hover:scale-105 transform">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="pt-32 pb-16 text-center px-4">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4 animate-fade-in-up">
+            Simple, Transparent Pricing
+        </h1>
+        <p class="text-xl text-slate-600 animate-fade-in-up delay-100">
+            No hidden fees. Cancel anytime. Start for free.
+        </p>
+    </section>
+
+    <!-- Pricing Grid -->
+    <section class="pb-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
+            
+            <!-- Free Plan -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-8 hover:-translate-y-2 transition-all duration-300 reveal">
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Free Trial</h3>
+                <div class="flex items-baseline mb-6">
+                    <span class="text-4xl font-extrabold text-slate-900">$0</span>
+                    <span class="text-slate-500 ml-2">/ 7 days</span>
+                </div>
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-center text-slate-600 text-sm">
+                        <i class="fas fa-check text-green-500 w-6"></i> 1,000 Queries
+                    </li>
+                    <li class="flex items-center text-slate-600 text-sm">
+                        <i class="fas fa-check text-green-500 w-6"></i> Full Dashboard Access
+                    </li>
+                    <li class="flex items-center text-slate-600 text-sm">
+                        <i class="fas fa-check text-green-500 w-6"></i> Google Sheet Integration
+                    </li>
+                    <li class="flex items-center text-slate-400 text-sm line-through decoration-slate-300">
+                        <i class="fas fa-times text-red-300 w-6"></i> Remove Branding
+                    </li>
+                </ul>
+                <a href="/signup" class="block w-full py-3 px-6 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-center rounded-xl transition-colors">
+                    Start Free
+                </a>
+            </div>
+
+            <!-- Basic Plan -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-8 hover:-translate-y-2 transition-all duration-300 reveal delay-100">
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Basic</h3>
+                <div class="flex items-baseline mb-6">
+                    <span class="text-4xl font-extrabold text-slate-900">$29</span>
+                    <span class="text-slate-500 ml-2">/ mo</span>
+                </div>
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-center text-slate-600 text-sm">
+                        <i class="fas fa-check text-green-500 w-6"></i> 40,000 Queries
+                    </li>
+                    <li class="flex items-center text-slate-600 text-sm">
+                        <i class="fas fa-check text-green-500 w-6"></i> Unlimited History
+                    </li>
+                    <li class="flex items-center text-slate-600 text-sm">
+                        <i class="fas fa-check text-green-500 w-6"></i> Email Support
+                    </li>
+                    <li class="flex items-center text-slate-400 text-sm line-through decoration-slate-300">
+                        <i class="fas fa-times text-red-300 w-6"></i> Remove Branding
+                    </li>
+                </ul>
+                <a href="/signup" class="block w-full py-3 px-6 bg-blue-50 hover:bg-blue-100 text-brand-700 font-bold text-center rounded-xl transition-colors">
+                    Choose Basic
+                </a>
+            </div>
+
+            <!-- Pro Plan (Popular) -->
+            <div class="relative bg-white rounded-2xl shadow-2xl border-2 border-brand-500 p-8 transform scale-105 z-10 hover:scale-110 transition-all duration-300 reveal delay-200">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-brand-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-sm">
+                    Most Popular
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Pro</h3>
+                <div class="flex items-baseline mb-6">
+                    <span class="text-4xl font-extrabold text-slate-900">$79</span>
+                    <span class="text-slate-500 ml-2">/ mo</span>
+                </div>
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-center text-slate-600 text-sm">
+                        <i class="fas fa-check text-green-500 w-6"></i> 100,000 Queries
+                    </li>
+                    <li class="flex items-center text-slate-900 font-semibold text-sm">
+                        <i class="fas fa-check text-green-500 w-6"></i> Remove Branding
+                    </li>
+                    <li class="flex items-center text-slate-600 text-sm">
+                        <i class="fas fa-check text-green-500 w-6"></i> Priority Support
+                    </li>
+                    <li class="flex items-center text-slate-600 text-sm">
+                        <i class="fas fa-check text-green-500 w-6"></i> Advanced Analytics
+                    </li>
+                </ul>
+                <a href="/signup" class="block w-full py-3 px-6 bg-brand-600 hover:bg-brand-700 text-white font-bold text-center rounded-xl shadow-lg shadow-brand-500/30 transition-all">
+                    Choose Pro
+                </a>
+            </div>
+
+            <!-- Pay As You Go -->
+            <div class="bg-yellow-50 rounded-2xl shadow-lg border border-yellow-200 p-8 hover:-translate-y-2 transition-all duration-300 reveal delay-300">
+                <h3 class="text-xl font-bold text-yellow-900 mb-2">Pay-As-You-Go</h3>
+                <div class="flex items-baseline mb-6">
+                    <span class="text-4xl font-extrabold text-slate-900">Usage</span>
+                    <span class="text-slate-500 ml-2">Based</span>
+                </div>
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-center text-slate-700 text-sm">
+                        <i class="fas fa-check text-yellow-600 w-6"></i> Never go offline
+                    </li>
+                    <li class="flex items-center text-slate-700 text-sm">
+                        <i class="fas fa-check text-yellow-600 w-6"></i> Auto-Scale
+                    </li>
+                    <li class="flex items-center text-slate-700 text-sm">
+                        <i class="fas fa-check text-yellow-600 w-6"></i> $0.005 / extra query
+                    </li>
+                    <li class="flex items-center text-slate-700 text-sm">
+                        <i class="fas fa-check text-yellow-600 w-6"></i> Enterprise Security
+                    </li>
+                </ul>
+                <a href="/signup" class="block w-full py-3 px-6 bg-yellow-200 hover:bg-yellow-300 text-yellow-900 font-bold text-center rounded-xl transition-colors">
+                    Contact Sales
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="py-20 bg-white border-t border-slate-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">How we compare to the giants</h2>
+                <p class="text-slate-600">Why pay for features you don't need?</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl shadow-xl border border-slate-100">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-500 uppercase text-xs tracking-wider">
+                            <th class="p-6 font-semibold">Feature</th>
+                            <th class="p-6 font-bold text-brand-600 bg-blue-50 border-x border-blue-100 w-1/4 text-center">Zalgo AI</th>
+                            <th class="p-6 font-semibold text-center">Intercom / Drift</th>
+                            <th class="p-6 font-semibold text-center">Standard Chatbots</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="p-6 font-medium text-slate-900">Monthly Cost (Starter)</td>
+                            <td class="p-6 text-center font-bold text-brand-700 bg-blue-50/30 border-x border-blue-100">$29 / mo</td>
+                            <td class="p-6 text-center text-red-500 font-medium">$74 - $99 / mo</td>
+                            <td class="p-6 text-center text-slate-600">$49 / mo</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="p-6 font-medium text-slate-900">Training Difficulty</td>
+                            <td class="p-6 text-center font-bold text-brand-700 bg-blue-50/30 border-x border-blue-100">Easy (Google Sheets)</td>
+                            <td class="p-6 text-center text-slate-600">High (Custom Flows)</td>
+                            <td class="p-6 text-center text-slate-600">Medium (Manual)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="p-6 font-medium text-slate-900">AI Understanding</td>
+                            <td class="p-6 text-center font-bold text-brand-700 bg-blue-50/30 border-x border-blue-100">Context Aware</td>
+                            <td class="p-6 text-center text-slate-600">Keyword Based</td>
+                            <td class="p-6 text-center text-slate-600">Keyword Based</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="p-6 font-medium text-slate-900">Setup Time</td>
+                            <td class="p-6 text-center font-bold text-brand-700 bg-blue-50/30 border-x border-blue-100">2 Minutes</td>
+                            <td class="p-6 text-center text-slate-600">2-3 Days</td>
+                            <td class="p-6 text-center text-slate-600">1 Hour</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-sm">&copy; 2025 Zalgo Infotech AI. All rights reserved.</p>
+                </div>
+                <div class="space-x-6 text-sm">
+                    <a href="/login" class="text-brand-400 hover:text-white transition">Admin Login</a>
+                    <a href="/signup" class="text-brand-400 hover:text-white transition">Create Account</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-sm');
+            }
+        });
+
+        // Scroll Reveal
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+    </script>
+</body>
+</html>

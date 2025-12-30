@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Received - Zalgo AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-6">
+
+    <div class="max-w-md w-full bg-white rounded-[3rem] shadow-2xl shadow-indigo-200/50 p-10 text-center border border-slate-100">
+        <div class="w-24 h-24 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mx-auto mb-8 ring-8 ring-indigo-50/50">
+            <i data-lucide="sparkles" class="w-12 h-12"></i>
+        </div>
+        
+        <h1 class="text-3xl font-extrabold text-slate-900 mb-4 tracking-tight">Request Received!</h1>
+        <p class="text-slate-500 mb-8 leading-relaxed">
+            Great choice! Our technical team will manually integrate 
+            <span class="font-bold text-slate-800"><%= user.botName %></span> 
+            into your website. We'll reach out to you at:
+        </p>
+
+        <div class="bg-slate-50 rounded-2xl p-4 mb-10 border border-slate-100 flex items-center justify-center gap-3">
+            <i data-lucide="mail" class="w-5 h-5 text-indigo-500"></i>
+            <span class="font-semibold text-slate-700"><%= user.email %></span>
+        </div>
+
+        <div class="space-y-4">
+            <a href="/" class="block w-full bg-indigo-600 text-white py-4 rounded-2xl font-bold hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-200 transition-all active:scale-95">
+                Go to Dashboard
+            </a>
+            <p class="text-[10px] uppercase font-black tracking-widest text-slate-400">
+                Expected turnaround: Under 24 hours
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

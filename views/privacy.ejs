@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- Fixed: Using a proper variable instead of invalid text --><title>Privacy Policy - <%= chatbotName %></title><!-- Google Fonts: Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    .text-gradient {
+        background: linear-gradient(to right, #2563eb, #9333ea);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+</head><body class="bg-slate-50 text-slate-800 antialiased py-12 px-4 sm:px-6 lg:px-8"><div class="max-w-3xl mx-auto glass-panel p-8 sm:p-12 rounded-3xl shadow-xl shadow-slate-200/50">
+    
+    <header class="mb-12 border-b border-slate-100 pb-8 text-center">
+        <h1 class="text-4xl font-extrabold text-slate-900 mb-4">Privacy Policy</h1>
+        <!-- Fixed: Simplified date logic for better compatibility -->
+        <p class="text-slate-500 italic">Last Updated: January 1, 2025</p>
+    </header>
+
+    <section class="mb-10">
+        <h2 class="text-2xl font-bold mb-4 text-slate-900">1. Introduction</h2>
+        <p class="text-slate-600 mb-4">
+            Welcome to <strong><%= chatbotName %></strong>. We respect your privacy and are committed to protecting your personal data. This Privacy Policy informs you how we look after your personal data when you interact with our chatbot.
+        </p>
+    </section>
+
+    <section class="mb-10">
+        <h2 class="text-2xl font-bold mb-4 text-slate-900">2. The Data We Collect</h2>
+        <p class="text-slate-600 mb-4">We may collect and store the following information provided during your interaction:</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                <span class="block font-bold text-slate-900">Identity</span>
+                <span class="text-sm text-slate-500">Your name used for personalization.</span>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                <span class="block font-bold text-slate-900">Contact</span>
+                <span class="text-sm text-slate-500">Optional Email and Phone Number.</span>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                <span class="block font-bold text-slate-900">Location</span>
+                <span class="text-sm text-slate-500">Geographic data for relevant context.</span>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                <span class="block font-bold text-slate-900">Metadata</span>
+                <span class="text-sm text-slate-500">Interaction timestamps.</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-10">
+        <h2 class="text-2xl font-bold mb-4 text-slate-900">3. How We Use Your Data</h2>
+        <p class="text-slate-600 mb-4">Data is processed under the following circumstances:</p>
+        <ul class="space-y-3 text-slate-600">
+            <li class="flex items-start">
+                <span class="mr-3 text-blue-500"><i class="fas fa-check-circle"></i></span>
+                To provide human-like responses based on your input.
+            </li>
+            <li class="flex items-start">
+                <span class="mr-3 text-blue-500"><i class="fas fa-check-circle"></i></span>
+                To analyze interaction timing via timestamps for system optimization.
+            </li>
+            <li class="flex items-start">
+                <span class="mr-3 text-blue-500"><i class="fas fa-check-circle"></i></span>
+                To help website owners understand visitor needs.
+            </li>
+        </ul>
+    </section>
+
+    <section class="mb-10">
+        <h2 class="text-2xl font-bold mb-4 text-slate-900">4. Data Security</h2>
+        <p class="text-slate-600">
+            We implement robust security measures to prevent your personal data from being accidentally lost, accessed in an unauthorized way, or disclosed. Your data is stored within our secure Zalgo AI infrastructure.
+        </p>
+    </section>
+
+    <section class="mb-10">
+        <h2 class="text-2xl font-bold mb-4 text-slate-900">5. Your Legal Rights</h2>
+        <p class="text-slate-600 mb-4">Depending on your location, you have the right to request access, correction, or erasure of your personal data at any time.</p>
+    </section>
+
+    <footer class="mt-16 pt-8 border-t border-slate-100 text-center">
+        <p class="text-slate-500 text-sm mb-6">
+            Questions? Contact our privacy team at: 
+            <a href="mailto:support@zalgoai.com" class="text-blue-600 font-semibold hover:underline">support@zalgoai.com</a>
+        </p>
+        <div>
+            <a href="/" class="inline-block px-8 py-3 bg-slate-900 text-white rounded-full font-bold transition hover:bg-black hover:scale-105 transform">
+                Back to Home
+            </a>
+        </div>
+        <p class="mt-8 text-xs text-slate-400">&copy; 2025 Zalgo Infotech AI. All rights reserved.</p>
+    </footer>
+
+</div>
+</body></html>

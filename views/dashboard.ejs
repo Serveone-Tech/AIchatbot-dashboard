@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zalgo AI - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .sidebar { width: 250px; background: #2c3e50; height: 100vh; position: fixed; color: white; transition: all 0.3s; z-index: 40; }
+        .content-wrapper { margin-left: 250px; width: calc(100% - 250px); min-height: 100vh; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .timeline-line::before { content: ''; position: absolute; left: 0.75rem; top: 2rem; bottom: 0; width: 2px; background: #e2e8f0; }
+        
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .content-wrapper { margin-left: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 flex">
+
+    <button id="mobile-toggle" class="md:hidden fixed top-4 right-4 z-50 p-2 bg-indigo-600 text-white rounded-lg shadow-lg">
+        <i data-lucide="menu"></i>
+    </button>
+
+    <aside id="sidebar" class="sidebar p-6 shadow-2xl">
+        <div class="text-center mb-8">
+            <img src="https://i.supaimg.com/f0136aed-e4e5-4abc-8b07-0b5c5aedaab6.jpg" class="w-20 h-20 rounded-full border-4 border-indigo-500 mx-auto shadow-lg object-cover">
+            <h2 class="mt-3 text-xl font-bold">Zalgo AI</h2>
+        </div>
+        
+        <div class="mb-8 border-b border-slate-700 pb-6">
+            <p class="text-slate-400 text-[10px] uppercase font-bold tracking-widest mb-1">Authenticated User</p>
+            <p class="font-medium text-indigo-300">Welcome, <%= username %></p>
+            <p class="text-[11px] mt-1 opacity-70">Plan: <span class="text-green-400 font-bold text-xs uppercase"><%= plan %></span></p>
+        </div>
+
+        <nav>
+            <ul class="space-y-2">
+                <li><a href="/" class="flex items-center gap-3 p-3 rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-900/20"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard</a></li>
+                <li><a href="/settings" class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-700 transition-all text-slate-300 hover:text-white"><i data-lucide="settings" class="w-4 h-4"></i> Settings</a></li>
+                <li><a href="/billing" class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-700 transition-all text-slate-300 hover:text-white"><i data-lucide="credit-card" class="w-4 h-4"></i> Billing</a></li>
+                <li><a href="/logout" class="flex items-center gap-3 p-3 rounded-xl hover:bg-red-500/10 text-red-400 mt-10 transition-all"><i data-lucide="log-out" class="w-4 h-4"></i> Logout</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content-wrapper p-4 md:p-8">
+        <div class="max-w-6xl mx-auto">
+            <header class="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-slate-900">Dashboard Overview</h1>
+                    <p class="text-slate-500 mt-1">Real-time user interaction logs and analytics.</p>
+                </div>
+                <div id="recordCount" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-4 py-2 rounded-full border border-indigo-100 flex items-center gap-2">
+                    Processing interactions...
+                </div>
+            </header>
+
+            <div class="mb-6 relative group">
+                <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5"></i>
+                <input type="text" id="searchInput" placeholder="Search by name, email, or message content..." class="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all shadow-sm text-slate-700">
+            </div>
+
+            <div id="loader" class="flex flex-col items-center justify-center py-32 bg-white rounded-3xl border border-slate-100 shadow-sm">
+                <div class="w-12 h-12 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin"></div>
+                <p class="mt-4 text-slate-500 font-medium">Loading user history...</p>
+            </div>
+
+            <div id="dataGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden"></div>
+            
+            <div id="emptyState" class="hidden text-center py-20 bg-white rounded-3xl border border-dashed border-slate-300">
+                <i data-lucide="user-x" class="mx-auto w-12 h-12 text-slate-300 mb-4"></i>
+                <h3 class="text-lg font-bold text-slate-900">No matches found</h3>
+                <p class="text-slate-500">We couldn't find any users matching your current search criteria.</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-[2.5rem] max-w-2xl w-full max-h-[85vh] overflow-hidden shadow-2xl flex flex-col">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                <div class="flex items-center gap-4">
+                    <div id="modalAvatar" class="w-14 h-14 rounded-2xl bg-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-lg"></div>
+                    <div>
+                        <h2 id="modalName" class="text-xl font-bold text-slate-900 leading-tight"></h2>
+                        <p id="modalEmail" class="text-xs text-indigo-600 font-medium flex items-center gap-1"><i data-lucide="verified" class="w-3 h-3"></i> Verified Identity</p>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="p-2 hover:bg-white rounded-2xl transition-all shadow-sm">
+                    <i data-lucide="x" class="w-6 h-6 text-slate-400"></i>
+                </button>
+            </div>
+            <div class="p-0 overflow-y-auto custom-scrollbar flex-1" id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Data injected from Node.js
+        const rawInteractions = <%- JSON.stringify(interactions) %>;
+        let groupedUsers = [];
+
+        const mobileBtn = document.getElementById('mobile-toggle');
+        const sidebar = document.getElementById('sidebar');
+        mobileBtn.addEventListener('click', () => sidebar.classList.toggle('active'));
+
+        function init() {
+            const groupMap = {};
+            
+            // Re-implement User Grouping Logic
+            rawInteractions.forEach(item => {
+                const key = (item.userEmail || item.userName).toLowerCase().trim();
+                if (!groupMap[key]) {
+                    const initials = item.userName.split(' ').filter(n => n.length > 0).map(n => n[0]).join('').toUpperCase().substring(0, 2) || "AI";
+                    groupMap[key] = { 
+                        profile: { name: item.userName, email: item.userEmail, location: item.location }, 
+                        history: [], 
+                        initials 
+                    };
+                }
+                groupMap[key].history.push(item);
+            });
+
+            groupedUsers = Object.values(groupMap);
+            render(groupedUsers);
+            
+            document.getElementById('recordCount').innerText = `${groupedUsers.length} Unique Identities`;
+            document.getElementById('loader').classList.add('hidden');
+            document.getElementById('dataGrid').classList.remove('hidden');
+        }
+
+        function render(users) {
+            const grid = document.getElementById('dataGrid');
+            const empty = document.getElementById('emptyState');
+            grid.innerHTML = '';
+            
+            if (users.length === 0) {
+                grid.classList.add('hidden');
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.classList.remove('hidden');
+
+            users.forEach(user => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-6 rounded-[2.5rem] border border-slate-100 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all cursor-pointer group hover:-translate-y-1 active:scale-95';
+                card.onclick = () => showModal(user);
+                card.innerHTML = `
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 font-bold group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-sm">${user.initials}</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-bold text-slate-900 truncate group-hover:text-indigo-600 transition-colors">${user.profile.name}</h3>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i> ${user.profile.location}</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 truncate mb-4 bg-slate-50/50 p-2 rounded-xl border border-slate-100/50"><i data-lucide="mail" class="inline w-3 h-3 mr-1 text-indigo-400"></i> ${user.profile.email || 'Private Identity'}</p>
+                    <div class="pt-4 border-t border-slate-50 flex justify-between items-center">
+                        <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-full border border-indigo-100">${user.history.length} Session${user.history.length > 1 ? 's' : ''}</span>
+                        <div class="text-slate-300 font-bold text-xs flex items-center gap-1 group-hover:text-indigo-600">Timeline <i data-lucide="chevron-right" class="w-3 h-3"></i></div>
+                    </div>`;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function showModal(user) {
+            document.getElementById('modalName').innerText = user.profile.name;
+            document.getElementById('modalEmail').innerText = user.profile.email || 'Private Identity';
+            document.getElementById('modalAvatar').innerText = user.initials;
+            
+            const content = document.getElementById('modalContent');
+            content.innerHTML = ''; 
+            
+            const timeline = document.createElement('div');
+            timeline.className = 'p-8 space-y-8 relative timeline-line';
+
+            user.history.forEach((entry, idx) => {
+                const item = document.createElement('div');
+                item.className = 'relative pl-10';
+                item.innerHTML = `
+                    <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-white border-4 border-indigo-600 z-10 shadow-md"></div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-[10px] font-black text-indigo-600 uppercase tracking-widest bg-indigo-50 px-2 py-1 rounded">Log #${user.history.length - idx}</span>
+                        <span class="text-[10px] font-bold text-slate-400 flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> ${new Date(entry.timestamp).toLocaleString()}</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-[2rem] p-5 border border-slate-100 space-y-3 shadow-inner">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                            <label class="block text-[8px] font-black text-indigo-400 uppercase mb-1">User Question</label>
+                            <p class="text-sm text-slate-800 leading-relaxed font-medium">${entry.question}</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                            <label class="block text-[8px] font-black text-green-500 uppercase mb-1">AI Response</label>
+                            <p class="text-sm text-slate-800 leading-relaxed font-medium">${entry.answer}</p>
+                        </div>
+                    </div>`;
+                timeline.appendChild(item);
+            });
+
+            content.appendChild(timeline);
+            document.getElementById('modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; 
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Restore Search Functionality
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = groupedUsers.filter(u => 
+                u.profile.name.toLowerCase().includes(term) || 
+                (u.profile.email && u.profile.email.toLowerCase().includes(term)) ||
+                u.history.some(h => 
+                    h.question.toLowerCase().includes(term) || 
+                    h.answer.toLowerCase().includes(term)
+                )
+            );
+            render(filtered);
+        });
+
+        window.onclick = function(e) {
+            if (e.target === document.getElementById('modal')) closeModal();
+        };
+
+        window.onload = init;
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Command Center</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f6f9; margin: 0; display: flex; }
+        
+        /* Sidebar */
+        .sidebar { width: 250px; background: #2c3e50; color: white; height: 100vh; padding: 20px; position: fixed;}
+        .sidebar h2 { margin-top: 0; color: #3498db; }
+        .sidebar a { display: block; color: #bdc3c7; padding: 10px; text-decoration: none; margin-bottom: 5px; }
+        .sidebar a:hover { color: white; background: #34495e; border-radius: 5px; }
+        .active { background: #3498db !important; color: white !important; }
+
+        /* Main Content */
+        .main-content { margin-left: 290px; padding: 40px; width: 100%; }
+        
+        /* Stats Cards */
+        .stats-grid { display: flex; gap: 20px; margin-bottom: 30px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); flex: 1; }
+        .card h3 { margin: 0; font-size: 14px; color: #7f8c8d; }
+        .card p { margin: 10px 0 0; font-size: 30px; font-weight: bold; color: #2c3e50; }
+
+        /* Client Table */
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        th { background: #f8f9fa; color: #7f8c8d; font-weight: 600; font-size: 14px; }
+        tr:last-child td { border-bottom: none; }
+        
+        .badge { padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        .badge-free { background: #eef2f7; color: #2c3e50; }
+        .badge-pro { background: #d4edda; color: #155724; }
+
+        .btn-delete { color: #e74c3c; text-decoration: none; font-weight: bold; font-size: 14px; }
+        .btn-delete:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Zalgo Admin</h2>
+        <p style="font-size: 12px; color: #95a5a6;">Logged in as: <%= admin.username %></p>
+        <hr style="border-color: #34495e;">
+        <a href="#" class="active">👥 User Management</a>
+        <a href="#">💳 Subscriptions</a>
+        <a href="#">⚙️ System Settings</a>
+        <a href="/logout" style="margin-top: 50px; color: #e74c3c;">Logout</a>
+    </div>
+
+    <div class="main-content">
+        <h1>Dashboard Overview</h1>
+        
+        <div class="stats-grid">
+            <div class="card">
+                <h3>TOTAL USERS</h3>
+                <p><%= allUsers.length - 1 %></p> </div>
+            <div class="card">
+                <h3>ACTIVE SUBSCRIPTIONS</h3>
+                <p>$0.00</p>
+            </div>
+            <div class="card">
+                <h3>TOTAL BOTS</h3>
+                <p><%= allUsers.length - 1 %></p>
+            </div>
+        </div>
+
+        <h2>Client Database</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Current Plan</th>
+                    <th>Bot Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% allUsers.forEach(user => { %>
+                    <% if (user.role !== 'admin') { %>
+                        <tr>
+                            <td>#<%= user.id %></td>
+                            <td><strong><%= user.username %></strong></td>
+                            <td><%= user.email %></td>
+                            <td><span class="badge badge-free"><%= user.plan %></span></td>
+                            <td><%= user.botName %></td>
+                            <td>
+                                <a href="/admin/delete/<%= user.id %>" class="btn-delete" onclick="return confirm('Are you sure you want to delete this user?');">Delete</a>
+                            </td>
+                        </tr>
+                    <% } %>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

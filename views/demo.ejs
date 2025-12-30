@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Preview - Zalgo AI</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            --navy-deep: #0a192f;
+            --glass-bg: rgba(10, 25, 47, 0.95);
+            --glass-border: rgba(100, 255, 218, 0.3);
+            --teal-accent: #64ffda;
+        }
+
+        body { 
+            margin: 0; padding: 0; height: 100vh; width: 100vw; 
+            background-color: #e2e8f0; 
+            overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* --- DEVICE FRAME --- */
+        #device-frame {
+            background: white;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            z-index: 10; /* Base Layer */
+            transition: all 0.5s ease;
+        }
+        #device-frame.desktop { width: 100%; height: 100%; }
+        #device-frame.mobile { width: 375px; height: 812px; border-radius: 40px; border: 12px solid #1e293b; }
+        iframe { width: 100%; height: 100%; border: none; }
+
+        /* --- HUD (Top Bar) --- */
+        #hud-bar {
+            position: fixed; top: 25px; left: 50%; transform: translateX(-50%);
+            z-index: 50; /* Layer 2 */
+            background: var(--glass-bg); backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 8px 10px 8px 20px; border-radius: 100px;
+            display: flex; align-items: center; gap: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .brand-logo { width: 32px; height: 32px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--teal-accent); }
+        .hud-title { font-family: 'Montserrat', sans-serif; color: white; font-weight: 700; font-size: 14px; display: flex; flex-direction: column; }
+        .hud-subtitle { color: var(--teal-accent); font-size: 9px; text-transform: uppercase; letter-spacing: 1px; }
+        .toggle-btn { background: transparent; border: none; color: #94a3b8; padding: 8px; border-radius: 50%; cursor: pointer; }
+        .toggle-btn.active { background: white; color: var(--navy-deep); }
+        .exit-btn { background: var(--teal-accent); color: var(--navy-deep); font-weight: 700; font-family: 'Montserrat', sans-serif; font-size: 12px; padding: 8px 20px; border-radius: 100px; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+
+        /* --- DEBUG CONSOLE (Bottom Left) --- */
+        #debug-console {
+            position: fixed; bottom: 10px; left: 10px; z-index: 10000;
+            background: rgba(0,0,0,0.8); color: #00ff00; 
+            font-family: monospace; font-size: 10px; 
+            padding: 10px; border-radius: 5px; pointer-events: none;
+            max-width: 300px;
+        }
+
+        /* --- FALLBACK UI --- */
+        #fallback-ui { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f8fafc; z-index: 1; text-align: center; }
+
+        /* --- THE ULTIMATE FIX: CATCH-ALL OVERLAY --- */
+        /* This targets ANY div that is a direct child of body, 
+           EXCEPT the ones we know (#device-frame, #hud-bar, scripts).
+           It forces them to the top.
+        */
+        body > div:not(#device-frame):not(#hud-bar):not(#debug-console) {
+            z-index: 2147483647 !important; /* Max Z-Index */
+            position: fixed !important;
+            pointer-events: auto !important; /* Ensure clickable */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="debug-console">
+        <div>> System Init...</div>
+    </div>
+
+    <div id="hud-bar">
+        <div class="flex items-center gap-2">
+            <div class="brand-logo"><i data-lucide="bot" class="w-5 h-5"></i></div>
+            <div class="hud-title">
+                <span><%= botName || 'Zalgo AI' %></span>
+                <span class="hud-subtitle">Live Preview</span>
+            </div>
+        </div>
+        <div class="h-8 w-px bg-white/10"></div>
+        <div class="flex bg-white/10 rounded-full p-1">
+            <button class="toggle-btn active" onclick="setDevice('desktop')"><i data-lucide="monitor" class="w-4 h-4"></i></button>
+            <button class="toggle-btn" onclick="setDevice('mobile')"><i data-lucide="smartphone" class="w-4 h-4"></i></button>
+        </div>
+        <a href="/" class="exit-btn"><span>Dashboard</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+    </div>
+
+    <div id="device-frame" class="desktop">
+        <iframe id="preview-frame" src="<%= websiteUrl %>" allow="geolocation; microphone; camera"></iframe>
+        <div id="fallback-ui" style="display:none;">
+            <h2 class="text-xl font-bold text-slate-700">No Website URL</h2>
+        </div>
+    </div>
+
+    <script>
+        // Logger Helper
+        function log(msg) {
+            const c = document.getElementById('debug-console');
+            c.innerHTML += `<div>> ${msg}</div>`;
+        }
+
+        // --- LOAD YOUR PLUGIN ---
+        const script = document.createElement('script');
+        script.src = "/plugin.js"; // Ensure this path is correct!
+        script.setAttribute("data-key", "<%= userKey %>");
+        
+        script.onload = () => {
+            log("Plugin script loaded.");
+            
+            // Wait 1 second and check for new elements
+            setTimeout(() => {
+                const allDivs = document.querySelectorAll('body > div');
+                let found = false;
+                allDivs.forEach(div => {
+                    if (div.id !== 'device-frame' && div.id !== 'hud-bar' && div.id !== 'debug-console') {
+                        log(`Found external widget: ID="${div.id}" Class="${div.className}"`);
+                        div.style.zIndex = "2147483647";
+                        div.style.display = "block";
+                        div.style.visibility = "visible";
+                        found = true;
+                    }
+                });
+                
+                if(!found) {
+                    log("WARNING: Script loaded but no Widget DIV found.");
+                    log("Check: Does plugin.js create a visible element?");
+                    log("Check: Is the data-key valid?");
+                } else {
+                    log("Widget should be visible now.");
+                }
+            }, 1000);
+        };
+
+        script.onerror = () => {
+            log("ERROR: Failed to load /plugin.js");
+            log("Check your 'public' folder.");
+        };
+
+        document.body.appendChild(script);
+
+        // --- UI Logic ---
+        lucide.createIcons();
+        
+        function setDevice(mode) {
+            const d = document.getElementById('device-frame');
+            document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            if(mode === 'mobile') { d.classList.remove('desktop'); d.classList.add('mobile'); }
+            else { d.classList.remove('mobile'); d.classList.add('desktop'); }
+        }
+
+        const url = "<%= websiteUrl %>";
+        if (!url || url.length < 5) {
+            document.getElementById('preview-frame').style.display = 'none';
+            document.getElementById('fallback-ui').style.display = 'flex';
+            log("No website URL provided.");
+        }
+    </script>
+</body>
+</html>

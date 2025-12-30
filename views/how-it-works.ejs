@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof pageTitle !== 'undefined' ? pageTitle : 'Integration Guide' %> - Zalgo AI</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .code-block {
+            font-family: 'Fira Code', monospace;
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+
+        /* Syntax Highlighting Mock */
+        .token-tag { color: #f472b6; }
+        .token-attr { color: #93c5fd; }
+        .token-val { color: #a5f3fc; }
+        .token-comment { color: #64748b; }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 antialiased bg-slate-50 overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="/" class="flex-shrink-0 flex items-center group">
+                    <div class="relative w-10 h-10 mr-3 rounded-full overflow-hidden border-2 border-brand-600 shadow-md group-hover:scale-105 transition-transform">
+                        <img src="https://i.supaimg.com/f0136aed-e4e5-4abc-8b07-0b5c5aedaab6.jpg" alt="Zalgo Logo" class="w-full h-full object-cover">
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-slate-900">Zalgo<span class="text-brand-600">AI</span></span>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/" class="text-slate-600 hover:text-brand-600 font-medium transition duration-200">Home</a>
+                    <a href="/features" class="text-slate-600 hover:text-brand-600 font-medium transition duration-200">Features</a>
+                    <a href="/pricing" class="text-slate-600 hover:text-brand-600 font-medium transition duration-200">Pricing</a>
+                    <a href="/how-it-works" class="text-brand-600 font-bold transition duration-200">How it Works</a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-4">
+                    <% if (typeof username !== 'undefined' && username) { %>
+                        <span class="text-slate-600 text-sm font-medium">Hi, <%= username %></span>
+                        <a href="/" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-full shadow-lg shadow-brand-500/30 transition-all duration-300 hover:scale-105 transform">
+                            Dashboard
+                        </a>
+                    <% } else { %>
+                        <a href="/login" class="text-slate-700 hover:text-brand-600 font-semibold transition duration-200">Sign In</a>
+                        <a href="/signup" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-full shadow-lg shadow-brand-500/30 transition-all duration-300 hover:scale-105 transform">
+                            Get Started
+                        </a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-12 text-center px-4 bg-white">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 animate-fade-in-up">
+            Install in 2 Minutes or Less
+        </h1>
+        <p class="text-xl text-slate-600 max-w-2xl mx-auto animate-fade-in-up delay-100">
+            Choose your platform below. Whether you use WordPress, Shopify, or custom code, Zalgo AI fits right in.
+        </p>
+    </section>
+
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden reveal">
+                <div class="bg-blue-600 p-6 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-white flex items-center">
+                        <i class="fab fa-wordpress text-3xl mr-3"></i> WordPress Plugin
+                    </h2>
+                    <span class="px-3 py-1 bg-blue-500 text-white text-xs font-bold uppercase rounded-full border border-blue-400">Easiest</span>
+                </div>
+                <div class="p-8">
+                    <ol class="relative border-l border-slate-200 ml-4 space-y-8">
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-100 rounded-full -left-4 ring-8 ring-white">
+                                <span class="text-brand-600 font-bold">1</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-slate-900">Download the Plugin</h3>
+                            <p class="mb-4 text-base font-normal text-slate-500">Get the official Zalgo AI plugin zip file.</p>
+                            <a href="#" class="inline-flex items-center px-4 py-2 text-sm font-medium text-brand-700 bg-white border border-brand-200 rounded-lg hover:bg-brand-50 hover:text-brand-800 focus:z-10 focus:ring-4 focus:outline-none focus:ring-brand-200">
+                                <i class="fas fa-download mr-2"></i> Download .zip
+                            </a>
+                        </li>
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-100 rounded-full -left-4 ring-8 ring-white">
+                                <span class="text-brand-600 font-bold">2</span>
+                            </span>
+                            <h3 class="mb-1 text-lg font-semibold text-slate-900">Upload to WordPress</h3>
+                            <p class="text-base font-normal text-slate-500">Go to <strong>Plugins > Add New > Upload Plugin</strong> in your WP Dashboard. Select the file and click "Install Now".</p>
+                        </li>
+                        <li class="ml-6">
+                            <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-100 rounded-full -left-4 ring-8 ring-white">
+                                <span class="text-brand-600 font-bold">3</span>
+                            </span>
+                            <h3 class="mb-1 text-lg font-semibold text-slate-900">Connect API Key</h3>
+                            <p class="text-base font-normal text-slate-500">Go to Zalgo Settings in your WP sidebar and paste your API Key from your account dashboard.</p>
+                        </li>
+                    </ol>
+                    <div class="mt-8 p-4 bg-yellow-50 rounded-lg border border-yellow-100 flex items-start">
+                        <i class="fas fa-lightbulb text-yellow-500 mt-1 mr-3"></i>
+                        <p class="text-sm text-yellow-800"><strong>Pro Tip:</strong> Use the shortcode <code class="bg-yellow-100 px-1 rounded">[zalgo-chat]</code> to embed the bot in specific posts instead of site-wide.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden reveal delay-100">
+                <div class="bg-slate-800 p-6 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-white flex items-center">
+                        <i class="fab fa-js text-yellow-400 text-3xl mr-3"></i> JavaScript Snippet
+                    </h2>
+                    <span class="px-3 py-1 bg-slate-700 text-slate-300 text-xs font-bold uppercase rounded-full border border-slate-600">Universal</span>
+                </div>
+                <div class="p-8">
+                    <p class="text-slate-600 mb-6">Works on <strong>Shopify, Wix, Squarespace, Webflow</strong>, or any custom HTML site. Just paste this code before the closing <code class="bg-slate-100 px-1 rounded text-red-500">&lt;/body&gt;</code> tag.</p>
+                    
+                    <div class="relative group">
+                        <div class="code-block p-4 rounded-xl text-sm overflow-x-auto shadow-inner border border-slate-700">
+                            <pre><code><span class="token-comment">&lt;!-- Zalgo AI Widget --></span>
+<span class="token-tag">&lt;script</span> <span class="token-attr">src</span>=<span class="token-val">"https://cdn.zalgo.ai/widget/v1.js"</span> <span class="token-attr">defer</span><span class="token-tag">&gt;&lt;/script&gt;</span>
+<span class="token-tag">&lt;script&gt;</span>
+  <span class="text-white">window.onload = function() {</span>
+    <span class="text-white">ZalgoAI.init({</span>
+      <span class="token-attr">apiKey:</span> <span class="token-val">"YOUR_PUBLIC_API_KEY"</span>,
+      <span class="token-attr">theme:</span> <span class="token-val">"blue"</span>
+    <span class="text-white">});</span>
+  <span class="text-white">};</span>
+<span class="token-tag">&lt;/script&gt;</span></code></pre>
+                        </div>
+                        <button onclick="copyCode()" class="absolute top-3 right-3 bg-slate-700 hover:bg-slate-600 text-white text-xs px-3 py-1.5 rounded-md transition-colors flex items-center">
+                            <i class="fas fa-copy mr-1"></i> <span id="copy-text">Copy</span>
+                        </button>
+                    </div>
+
+                    <div class="mt-8 grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-100 text-center">
+                            <i class="fab fa-shopify text-green-600 text-2xl mb-2"></i>
+                            <div class="text-xs font-bold text-slate-600">Shopify</div>
+                            <div class="text-xs text-slate-400 mt-1">Edit Code > theme.liquid</div>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-100 text-center">
+                            <i class="fab fa-wix text-slate-900 text-2xl mb-2"></i>
+                            <div class="text-xs font-bold text-slate-600">Wix</div>
+                            <div class="text-xs text-slate-400 mt-1">Settings > Custom Code</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl shadow-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8 reveal">
+            <div class="flex items-start gap-5">
+                <div class="hidden sm:flex flex-shrink-0 w-16 h-16 bg-white/10 rounded-full items-center justify-center text-white backdrop-blur-sm border border-white/20">
+                    <i class="fas fa-user-shield text-3xl"></i>
+                </div>
+                <div class="text-white text-center md:text-left">
+                    <h3 class="text-2xl font-bold mb-2">Not technical? We'll do it for free.</h3>
+                    <p class="text-blue-100 text-lg">Our engineering team can log in and set up the integration for you. Zero cost, 100% peace of mind.</p>
+                </div>
+            </div>
+            <a href="#" class="flex-shrink-0 px-8 py-4 bg-white text-brand-700 font-bold text-lg rounded-full shadow-lg hover:bg-brand-50 hover:scale-105 transition-all duration-300 flex items-center">
+                <i class="fas fa-magic mr-2"></i> Request Free Setup
+            </a>
+        </div>
+    </section>
+
+    <section class="py-16 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 text-center reveal">
+            <h2 class="text-2xl font-bold text-slate-900 mb-4">Need Custom Integration?</h2>
+            <p class="text-slate-600 mb-8 max-w-2xl mx-auto">
+                Building a custom app? Use our REST API powered by FastAPI to send prompts and receive streaming responses directly in your application.
+            </p>
+            <a href="#" class="text-brand-600 font-semibold hover:text-brand-800 flex items-center justify-center">
+                Read API Documentation <i class="fas fa-arrow-right ml-2 text-sm"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-sm">&copy; <%= new Date().getFullYear() %> Zalgo Infotech AI. All rights reserved.</p>
+                </div>
+                <div class="space-x-6 text-sm">
+                    <a href="/login" class="text-brand-400 hover:text-white transition">Admin Login</a>
+                    <a href="/signup" class="text-brand-400 hover:text-white transition">Create Account</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-sm');
+            }
+        });
+
+        // Scroll Reveal
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // Copy Code Functionality
+        // FIXED: Using standard strings instead of EJS variables to prevent crashes
+        function copyCode() {
+            const code = `<script src="https://cdn.zalgo.ai/widget/v1.js" defer><\/script>
+<script>
+  window.onload = function() {
+    ZalgoAI.init({
+      apiKey: "YOUR_PUBLIC_API_KEY",
+      theme: "blue"
+    });
+  };
+<\/script>`;
+            navigator.clipboard.writeText(code).then(() => {
+                const btnText = document.getElementById('copy-text');
+                const originalText = btnText.innerText;
+                btnText.innerText = 'Copied!';
+                setTimeout(() => {
+                    btnText.innerText = originalText;
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
